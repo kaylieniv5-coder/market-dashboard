@@ -1,0 +1,301 @@
+import type { Instrument } from "./quotes/types";
+
+/**
+ * Headline instruments for Phase 1, one config entry per instrument. Starts
+ * from OUTLINE.md's original 12, extended with Russell 2000, 30Y/3-month
+ * Treasury + Fed Funds Rate, 3 more FX majors, and 4 more coins — all
+ * confirmed available on the free-tier keys already in use.
+ * tradingViewSymbol is captured now (per OUTLINE.md Phase 2 note: "Config maps
+ * each instrument to its TradingView symbol from day one") but not rendered
+ * until Phase 2 builds the chart modals.
+ */
+export const INSTRUMENTS: Instrument[] = [
+  // Equities
+  // Real index levels (SPX/IXIC/DJI) require a paid plan on every free-tier
+  // provider checked (Twelve Data, Finnhub) — these use liquid ETF proxies
+  // instead, clearly relabeled so the proxy's own share price is never
+  // mistaken for the real index level.
+  {
+    symbol: "SPX",
+    label: "S&P 500",
+    assetClass: "equities",
+    tier: "headline",
+    tradingViewSymbol: "AMEX:SPY",
+    provider: "finnhub",
+    providerSymbol: "SPY",
+    format: "price",
+    pollGroup: "equities",
+  },
+  {
+    symbol: "IXIC",
+    label: "Nasdaq Composite",
+    assetClass: "equities",
+    tier: "headline",
+    tradingViewSymbol: "NASDAQ:QQQ",
+    provider: "finnhub",
+    providerSymbol: "QQQ",
+    format: "price",
+    pollGroup: "equities",
+  },
+  {
+    symbol: "DJI",
+    label: "Dow Jones",
+    assetClass: "equities",
+    tier: "headline",
+    tradingViewSymbol: "AMEX:DIA",
+    provider: "finnhub",
+    providerSymbol: "DIA",
+    format: "price",
+    pollGroup: "equities",
+  },
+  {
+    symbol: "RUT",
+    label: "Russell 2000",
+    assetClass: "equities",
+    tier: "headline",
+    tradingViewSymbol: "AMEX:IWM",
+    provider: "finnhub",
+    providerSymbol: "IWM",
+    format: "price",
+    pollGroup: "equities",
+  },
+  // Fixed Income
+  {
+    symbol: "US10Y",
+    label: "US 10-Year Treasury",
+    assetClass: "fixedIncome",
+    tier: "headline",
+    tradingViewSymbol: "TVC:US10Y",
+    provider: "fred",
+    providerSymbol: "DGS10",
+    format: "yield",
+    pollGroup: "treasuryYields",
+  },
+  {
+    symbol: "US02Y",
+    label: "US 2-Year Treasury",
+    assetClass: "fixedIncome",
+    tier: "headline",
+    tradingViewSymbol: "TVC:US02Y",
+    provider: "fred",
+    providerSymbol: "DGS2",
+    format: "yield",
+    pollGroup: "treasuryYields",
+  },
+  {
+    symbol: "US30Y",
+    label: "US 30-Year Treasury",
+    assetClass: "fixedIncome",
+    tier: "headline",
+    tradingViewSymbol: "TVC:US30Y",
+    provider: "fred",
+    providerSymbol: "DGS30",
+    format: "yield",
+    pollGroup: "treasuryYields",
+  },
+  {
+    symbol: "US03M",
+    label: "US 3-Month T-Bill",
+    assetClass: "fixedIncome",
+    tier: "headline",
+    tradingViewSymbol: "TVC:US03MY",
+    provider: "fred",
+    providerSymbol: "DGS3MO",
+    format: "yield",
+    pollGroup: "treasuryYields",
+  },
+  {
+    symbol: "FEDFUNDS",
+    label: "Effective Fed Funds Rate",
+    assetClass: "fixedIncome",
+    tier: "headline",
+    tradingViewSymbol: "FRED:DFF",
+    provider: "fred",
+    providerSymbol: "DFF",
+    format: "yield",
+    pollGroup: "fedFunds",
+  },
+  // Commodities
+  {
+    symbol: "XAUUSD",
+    label: "Gold",
+    assetClass: "commodities",
+    tier: "headline",
+    tradingViewSymbol: "TVC:GOLD",
+    provider: "twelveData",
+    providerSymbol: "XAU/USD",
+    format: "price",
+    pollGroup: "goldSession",
+  },
+  {
+    symbol: "WTIUSD",
+    label: "WTI Crude Oil",
+    assetClass: "commodities",
+    tier: "headline",
+    tradingViewSymbol: "AMEX:USO",
+    provider: "finnhub",
+    providerSymbol: "USO",
+    format: "price",
+    pollGroup: "oilEquityHours",
+  },
+  // Currencies
+  {
+    symbol: "EURUSD",
+    label: "EUR/USD",
+    assetClass: "currencies",
+    tier: "headline",
+    tradingViewSymbol: "FX:EURUSD",
+    provider: "twelveData",
+    providerSymbol: "EUR/USD",
+    format: "fx",
+    pollGroup: "fx",
+  },
+  {
+    symbol: "USDJPY",
+    label: "USD/JPY",
+    assetClass: "currencies",
+    tier: "headline",
+    tradingViewSymbol: "FX:USDJPY",
+    provider: "twelveData",
+    providerSymbol: "USD/JPY",
+    format: "fx",
+    pollGroup: "fx",
+  },
+  {
+    symbol: "GBPUSD",
+    label: "GBP/USD",
+    assetClass: "currencies",
+    tier: "headline",
+    tradingViewSymbol: "FX:GBPUSD",
+    provider: "twelveData",
+    providerSymbol: "GBP/USD",
+    format: "fx",
+    pollGroup: "fx",
+  },
+  {
+    symbol: "USDCHF",
+    label: "USD/CHF",
+    assetClass: "currencies",
+    tier: "headline",
+    tradingViewSymbol: "FX:USDCHF",
+    provider: "twelveData",
+    providerSymbol: "USD/CHF",
+    format: "fx",
+    pollGroup: "fx",
+  },
+  {
+    symbol: "AUDUSD",
+    label: "AUD/USD",
+    assetClass: "currencies",
+    tier: "headline",
+    tradingViewSymbol: "FX:AUDUSD",
+    provider: "twelveData",
+    providerSymbol: "AUD/USD",
+    format: "fx",
+    pollGroup: "fx",
+  },
+  {
+    symbol: "USDCAD",
+    label: "USD/CAD",
+    assetClass: "currencies",
+    tier: "headline",
+    tradingViewSymbol: "FX:USDCAD",
+    provider: "twelveData",
+    providerSymbol: "USD/CAD",
+    format: "fx",
+    pollGroup: "fx",
+  },
+  // Crypto
+  {
+    symbol: "BTC",
+    label: "Bitcoin",
+    assetClass: "crypto",
+    tier: "headline",
+    tradingViewSymbol: "COINBASE:BTCUSD",
+    provider: "coingecko",
+    providerSymbol: "bitcoin",
+    format: "price",
+    pollGroup: "crypto",
+  },
+  {
+    symbol: "ETH",
+    label: "Ethereum",
+    assetClass: "crypto",
+    tier: "headline",
+    tradingViewSymbol: "COINBASE:ETHUSD",
+    provider: "coingecko",
+    providerSymbol: "ethereum",
+    format: "price",
+    pollGroup: "crypto",
+  },
+  {
+    symbol: "SOL",
+    label: "Solana",
+    assetClass: "crypto",
+    tier: "headline",
+    tradingViewSymbol: "COINBASE:SOLUSD",
+    provider: "coingecko",
+    providerSymbol: "solana",
+    format: "price",
+    pollGroup: "crypto",
+  },
+  {
+    symbol: "XRP",
+    label: "XRP",
+    assetClass: "crypto",
+    tier: "headline",
+    tradingViewSymbol: "COINBASE:XRPUSD",
+    provider: "coingecko",
+    providerSymbol: "ripple",
+    format: "price",
+    pollGroup: "crypto",
+  },
+  {
+    symbol: "DOGE",
+    label: "Dogecoin",
+    assetClass: "crypto",
+    tier: "headline",
+    tradingViewSymbol: "COINBASE:DOGEUSD",
+    provider: "coingecko",
+    providerSymbol: "dogecoin",
+    format: "micro",
+    pollGroup: "crypto",
+  },
+  {
+    symbol: "ADA",
+    label: "Cardano",
+    assetClass: "crypto",
+    tier: "headline",
+    tradingViewSymbol: "COINBASE:ADAUSD",
+    provider: "coingecko",
+    providerSymbol: "cardano",
+    format: "micro",
+    pollGroup: "crypto",
+  },
+];
+
+// Symbols priced via an ETF proxy (real index/commodity data needs a paid
+// plan on every free-tier provider checked) — surfaced as a small badge next
+// to the label so the proxy's price is never mistaken for the real thing.
+export const PROXY_TICKER_BY_SYMBOL = new Map(
+  INSTRUMENTS.filter((i) => i.provider === "finnhub").map((i) => [
+    i.symbol,
+    i.providerSymbol,
+  ])
+);
+
+export const ASSET_CLASS_ORDER = [
+  "equities",
+  "fixedIncome",
+  "commodities",
+  "currencies",
+  "crypto",
+] as const;
+
+export const ASSET_CLASS_LABELS: Record<(typeof ASSET_CLASS_ORDER)[number], string> = {
+  equities: "Equities",
+  fixedIncome: "Fixed Income",
+  commodities: "Commodities",
+  currencies: "Currencies",
+  crypto: "Crypto",
+};
