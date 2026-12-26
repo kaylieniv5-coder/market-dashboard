@@ -2,7 +2,7 @@
 
 A live, cross-asset market monitor with a daily AI-written market journal, built to make following the markets a daily habit. It's useful for anyone learning how markets work, including students preparing for Wall Street roles.
 
-<!-- Live demo: add the Vercel link here once deployed -->
+**Live site:** https://market-dashboard-uyxi.vercel.app
 
 ## Features
 

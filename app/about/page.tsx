@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 // Set this to the public repo URL once it exists; the GitHub link is hidden
 // until then so the live site never shows a dead link.
-const GITHUB_URL: string | null = null;
+const GITHUB_URL: string | null = "https://github.com/kaylieniv5-coder/market-dashboard";
 
 function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
