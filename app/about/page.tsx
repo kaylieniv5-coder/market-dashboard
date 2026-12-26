@@ -54,9 +54,9 @@ export default function About() {
         <ul>
           <Item label="Live Quotes">
             Prices come from four data providers (Finnhub, Twelve Data, FRED and CoinGecko). Each asset
-            class refreshes on its own schedule. Crypto updates about every 45 seconds, Treasury yields
-            every 10 minutes, and the Fed Funds Rate daily. Equities, oil and gold only update while their
-            markets are open.
+            class refreshes on its own schedule. Crypto updates about every 45 seconds, currencies every 5
+            minutes, Treasury yields every 10 minutes, and the Fed Funds Rate daily. Equities, oil, gold and
+            currencies only update while their markets are open.
           </Item>
           <Item label="Charts">Click any quote to open an interactive TradingView chart.</Item>
           <Item label="Market News">
@@ -84,8 +84,9 @@ export default function About() {
             labels its date. This is intentional, not an error.
           </Item>
           <Item label="Refresh only when it matters">
-            Polling stops when a market is closed (weekends, holidays, overnight), so the app doesn&apos;t
-            spend API calls on prices that can&apos;t change.
+            Polling stops when a market is closed (weekends, holidays, overnight) and while the tab is in
+            the background, so the app doesn&apos;t spend its limited free API calls on prices nobody is
+            watching or that can&apos;t change.
           </Item>
           <Item label="Link out, don't republish">
             News and journal links always point to the original publisher. The journal can only cite

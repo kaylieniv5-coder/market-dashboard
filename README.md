@@ -6,7 +6,7 @@ A live, cross-asset market monitor with a daily AI-written market journal, built
 
 ## Features
 
-- **Live quotes across five asset classes:** equities (S&P 500, Nasdaq, Dow, Russell 2000), rates (Treasury yields and the Fed Funds Rate), commodities (gold, WTI crude), FX majors, and crypto. Each group refreshes on its own schedule, and equities, oil and gold only poll while their markets are open, holidays included.
+- **Live quotes across five asset classes:** equities (S&P 500, Nasdaq, Dow, Russell 2000), rates (Treasury yields and the Fed Funds Rate), commodities (gold, WTI crude), FX majors, and crypto. Each group refreshes on its own schedule, equities, oil, gold and currencies only poll while their markets are open, and polling pauses when the tab is in the background.
 - **Interactive charts:** click any quote to open a TradingView chart.
 - **Market News tab:** headlines from CNBC, MarketWatch, Yahoo Finance and CoinDesk, sorted by asset class. Headlines link out to the original articles. Nothing is republished.
 - **Market Journal tab:** a daily write-up of what moved in each asset class and why. Details below.

@@ -56,6 +56,7 @@ export function DashboardHeader({
               gate function), so a second identical pill would just confuse. */}
           <StatusBadge label="NYSE" status={marketStatus.equities} />
           <StatusBadge label="Commodities" status={marketStatus.goldSession} />
+          <StatusBadge label="FX" status={marketStatus.fx} />
         </div>
         {timestamp}
       </header>

@@ -23,15 +23,21 @@ export function usePollGroupQuotes(pollGroup: PollGroup): {
   useEffect(() => {
     let cancelled = false;
     let hasFetchedOnce = false;
+    let lastFetchedAt = 0;
     const config = POLL_GROUP_CONFIG[pollGroup];
 
     async function tick() {
+      // Don't poll from a hidden tab (another tab focused, window minimized):
+      // a forgotten open tab would otherwise spend API credits all day.
+      // The first tick on mount still runs so the page isn't left empty.
+      if (hasFetchedOnce && document.hidden) return;
       // The gate skips *polling* while closed so we don't hammer a market
       // that isn't moving, but the very first tick on mount always fetches
       // — otherwise landing on the page while gated closed leaves `quotes`
       // empty forever (stuck "Loading…") instead of showing cached data.
       if (hasFetchedOnce && config.gate && config.gate() === "CLOSED") return;
       hasFetchedOnce = true;
+      lastFetchedAt = Date.now();
 
       try {
         const res = await fetch(`/api/quotes?pollGroups=${pollGroup}`, {
@@ -49,11 +55,19 @@ export function usePollGroupQuotes(pollGroup: PollGroup): {
       }
     }
 
+    // Coming back to the tab: catch up right away if a refresh was due while
+    // hidden, instead of showing stale prices until the next interval fires.
+    function onVisibilityChange() {
+      if (!document.hidden && Date.now() - lastFetchedAt >= config.intervalMs) tick();
+    }
+
     tick();
     const id = setInterval(tick, config.intervalMs);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       cancelled = true;
       clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [pollGroup]);
 
