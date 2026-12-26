@@ -6,7 +6,6 @@ import { fetchFinnhubQuotes } from "./providers/finnhub";
 import type { RawQuoteMap } from "./providers/types";
 import {
   getEntry,
-  hasRefreshed,
   isStale,
   markRefreshed,
   recordFailure,
@@ -44,21 +43,27 @@ async function refreshPollGroup(pollGroup: PollGroup): Promise<void> {
   markRefreshed(pollGroup);
 }
 
+function groupHasPrice(pollGroup: PollGroup): boolean {
+  return INSTRUMENTS.some(
+    (instrument) => instrument.pollGroup === pollGroup && getEntry(instrument.symbol)?.price != null
+  );
+}
+
 export async function getQuotes(options?: { pollGroups?: PollGroup[] }): Promise<QuotesResponse> {
   const targetGroups =
     options?.pollGroups && options.pollGroups.length > 0 ? options.pollGroups : POLL_GROUP_ORDER;
 
-  // A gated-closed group is never refreshed (and isStale/markRefreshed are
-  // never touched for it) — so the instant the gate reopens, the next
-  // request sees it as stale and refetches immediately rather than waiting
-  // out a leftover interval. Exception: a group that has NEVER refreshed
-  // (cold server start outside market hours) gets exactly one seed fetch
-  // even while gated closed — otherwise it shows "unavailable" forever
-  // instead of the last real price, until the market happens to reopen.
+  // A gated-closed group with a cached price is never refreshed, so the
+  // instant the gate reopens, the next request sees it as stale and
+  // refetches immediately. Exception: a group with NO cached price yet
+  // (cold server start outside market hours) gets a seed fetch even while
+  // closed, otherwise it shows "unavailable" until the market reopens.
+  // A failed seed (e.g. a 429) is retried, at most once per interval so a
+  // failing provider can't burn rate-limited API credits on every request.
   const refreshes = targetGroups
     .filter((group) => {
       const gate = POLL_GROUP_CONFIG[group].gate;
-      if (gate && gate() === "CLOSED") return !hasRefreshed(group);
+      if (gate && gate() === "CLOSED") return !groupHasPrice(group) && isStale(group);
       return isStale(group);
     })
     .map((group) => refreshPollGroup(group));

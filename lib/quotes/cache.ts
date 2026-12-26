@@ -27,10 +27,6 @@ export function isStale(pollGroup: PollGroup, now: number = Date.now()): boolean
   return now - last >= POLL_GROUP_CONFIG[pollGroup].intervalMs;
 }
 
-export function hasRefreshed(pollGroup: PollGroup): boolean {
-  return lastRefreshByGroup.has(pollGroup);
-}
-
 export function markRefreshed(pollGroup: PollGroup, now: number = Date.now()): void {
   lastRefreshByGroup.set(pollGroup, now);
 }
